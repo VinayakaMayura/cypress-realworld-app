@@ -37,6 +37,24 @@ history:
     tokens_used: null
     cost_used_usd: null
     duration_seconds: null
+  - from: PENDING_REVIEW
+    to: BA_REVIEWED
+    cycle: 1
+    trigger: BA_REVIEW_COMPLETE
+    produced_by: gs:spec-review-assistant
+    skill_version: "gatestream 0.10.2"
+    timestamp: 2026-12-21T12:29:00Z
+    tokens_used: 16731547
+    duration_seconds: 937
+  - from: BA_REVIEWED
+    to: TECH_REVIEWED
+    cycle: 1
+    trigger: TECH_REVIEW_COMPLETE
+    produced_by: gs:tech-spec-review-assistant
+    skill_version: "gatestream 0.10.2"
+    timestamp: 2026-12-21T13:32:32Z
+    tokens_used: 25112064
+    duration_seconds: 2242
 ---
 
 # Status — Reports & Insights spec package (AI-75)

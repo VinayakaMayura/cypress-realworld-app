@@ -27,6 +27,7 @@ sourceSpecSha: null
 #### EXP-001 (download action)
 - **cypress-realworld-app** — [screen/field change] — Pattern: not available in this deployment — Add a download action to `src/containers/ReportsContainer.tsx`, the container SPEC-001 creates.
   - The action calls the shared `httpClient` with `responseType: "blob"`, then saves the result through an object URL.
+  - The page names the file itself. It formats the range's first and last days as `yyyy-MM-dd` in the browser time zone and sets `transactions-<start>-<end>.csv` as the link's `download` name. The browser cannot read the server's `Content-Disposition` across origins, because the CORS config sets no `exposedHeaders`.
   - Do not use a plain link. In the Auth0, Okta, Cognito and Google modes, `httpClient` adds the Bearer header, and a link would not.
   - The existing `dataMachine` expects an array of results, so the download sits outside it.
 
@@ -38,8 +39,9 @@ sourceSpecSha: null
 #### EXP-003 (row content)
 - **cypress-realworld-app** — [data change (derived)] — Pattern: not available in this deployment — A new pure serializer turns counted transactions into CSV text.
   - Each row has date, other person, direction, amount and description.
+  - The date is the day the transaction was created, written `YYYY-MM-DD` in the zone given by `timeZone`. The serializer formats it with `formatInTimeZone` from `date-fns-tz`, which the repository already depends on. See D-09.
   - Direction and other person come from `getPayerId` and `getPayeeId`, the SPEC-001 helpers.
-  - Money converts from cents to dollars with two decimals. Rows run newest created first. The feeds order by last-modified time (`formatTransactionsForApiResponse`), so the serializer sorts by creation time itself.
+  - Money converts from cents to dollars with two decimals, written as a plain number with no currency symbol, for example `12.50`. Rows run newest created first. The feeds order by last-modified time (`formatTransactionsForApiResponse`), so the serializer sorts by creation time itself.
   - A header row is always written, even when there are no transactions.
   - A description with a comma, a quote or a line break is wrapped in quotes, and inner quotes are doubled.
 
@@ -74,7 +76,7 @@ sourceSpecSha: null
 **GET /reports/export — New.** Auth is required.
 
 - **Query:** `dateRangeStart` and `dateRangeEnd` as ISO 8601 timestamps, plus `timeZone`, an IANA name such as `Pacific/Auckland`. All three are required. An invalid value returns the existing 422 response.
-- **Response headers:** `Content-Type: text/csv; charset=utf-8` and `Content-Disposition: attachment; filename="transactions-<start>-<end>.csv"`.
+- **Response headers:** `Content-Type: text/csv; charset=utf-8` and `Content-Disposition: attachment; filename="transactions-<start>-<end>.csv"`. `<start>` and `<end>` are the range's first and last days, written `YYYY-MM-DD` in the `timeZone` zone. The page does not read this header. It builds the same name itself (D-07).
 - **Response body:**
 
 ```csv
@@ -82,7 +84,7 @@ Date,Other person,Direction,Amount,Description
 2026-03-05,Ana Smith,Sent,12.50,Lunch
 ```
 
-- **Rules:** the header row is always present. Column names, date format and amount format are open. See OP-EXP-002.
+- **Rules:** the header row is always present. Its text is `Date,Other person,Direction,Amount,Description`. BR-EXP-02 lists these five values in this order but does not fix the header text, so this text is the tech spec's proposal. The date is `YYYY-MM-DD` and the amount is a number with two decimals and no currency symbol, as BR-EXP-02 states.
 
 ## 4-5. Microservice Ownership / Data Model — pointer only
 
@@ -96,24 +98,6 @@ See `tech-spec-prd.md` §4 and §5.
 
 ## 7. Technical Open Points & Implementation Risks
 
-### OP-TECH-003: How should the file be encoded so Excel and Google Sheets both open it correctly?
+~~OP-TECH-003: How should the file be encoded so Excel and Google Sheets both open it correctly?~~ — Resolved 2026-12-21 by Vinayaka G G. Full record: tech-spec-derivation-notes.md#D-08.
 
-- **Category:** Technical Boundary
-- **Technical Question:** Should the file carry a UTF-8 byte-order mark and CRLF line endings?
-- **Context:** Excel often reads a UTF-8 file as another encoding when there is no byte-order mark. Names with accents then show as broken characters. Google Sheets reads either form.
-- **Options & Trade-offs:** A: Add the mark and use CRLF. Excel and Sheets both read it. The mark is invisible to people but is an extra byte sequence tools may strip. B: No mark, plain LF. Cleaner for scripts, but Excel may garble non-ASCII names.
-- **Recommendation:** A (HIGH confidence — the PRD requires Excel and Sheets, and this is the standard fix)
-- **Resolver:** Tech Lead
-- **Priority:** Must resolve before dev
-- **ADR candidate:** No — a file-format detail.
-
-### OP-TECH-004: How does the server learn the browser time zone for the date column?
-
-- **Category:** Technical Boundary
-- **Technical Question:** The server stores creation times in UTC. The date column must show the day in the user's browser time zone. What gives the server that zone?
-- **Context:** The range arrives as exact timestamps, so range membership needs no zone. Only the printed date does.
-- **Options & Trade-offs:** A: The browser sends its IANA time zone name and the server formats the date. One serializer, easy to unit test. B: The browser builds the CSV from JSON rows. No zone parameter, but a second counting-and-formatting path in the UI. The counting rule could then drift from the server's.
-- **Recommendation:** A (MEDIUM confidence)
-- **Resolver:** Tech Lead
-- **Priority:** Must resolve before dev
-- **ADR candidate:** No — the rule stays on the server either way.
+~~OP-TECH-004: How does the server learn the browser time zone for the date column?~~ — Resolved 2026-12-21 by Vinayaka G G. Full record: tech-spec-derivation-notes.md#D-09.

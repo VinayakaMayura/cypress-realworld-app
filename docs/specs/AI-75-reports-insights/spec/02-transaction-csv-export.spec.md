@@ -5,7 +5,7 @@ spec_slug: transaction-csv-export
 feature_name: Reports & Insights
 source_prd: ba/prds/AI-75-reports-insights/prd.md
 source_prd_sha: b7ce14ce8258879656a389ef12ce7963652d3f33
-jira_ticket_id: null
+jira_ticket_id: AI-77
 confluence_page_id: null
 confluence_url: null
 tech_spec_confluence_page_id: null
@@ -17,10 +17,14 @@ artifact_type: feature-spec
 status: draft
 grounded_in: []
 capability_map_classifications:
-  - grouping: Transaction Export (EXP)
-    classification: not available
-    cap_id: null
-    req_ids: [EXP-001, EXP-002, EXP-003, EXP-004]
+- grouping: Transaction Export (EXP)
+  classification: not available
+  cap_id: null
+  req_ids:
+  - EXP-001
+  - EXP-002
+  - EXP-003
+  - EXP-004
 size_tier: XS
 size_confidence:
   score: 0.8715
@@ -35,7 +39,7 @@ content_confidence:
 ## Review Focus (BA / Product Owner)
 
 **For BA / PO:**
-- Product Decisions: OP-EXP-001 (which transactions the file holds), OP-EXP-002 (date and amount format, row order), OP-EXP-003 (loading and error behavior for the download), OP-EXP-004 (size limit).
+- Product Decisions: OP-EXP-004 (size limit). It is low priority and can wait for build.
 - Business Rules & Scenarios: BR-EXP-01 (what the file contains) and BR-EXP-03 (text safety). The first restates the counting rule from SPEC-001 so this spec reads alone.
 
 ---
@@ -93,7 +97,7 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 |---|---|---|---|---|---|
 | EXP-001 | The Reports page has an action that downloads the user's transactions as a CSV file. | FR-EXP-001 | The action sits on the Reports page that SPEC-001 delivers.<br>Only a signed-in user can download a file. | — | AC-EXP-001, AC-EXP-002 |
 | EXP-002 | The CSV contains the transactions in the selected date range. | FR-EXP-002 | The file matches what the user sees on the page. | BR-EXP-01 | AC-EXP-003, AC-EXP-004, AC-EXP-005 |
-| EXP-003 | Each CSV row is one transaction with its date, the other person, the direction, the amount and the description. | FR-EXP-003 | Direction says whether the user sent or received the money. | BR-EXP-02, BR-EXP-03 | AC-EXP-006, AC-EXP-007, AC-EXP-008 |
+| EXP-003 | Each CSV row is one transaction with its date, the other person, the direction, the amount and the description. | FR-EXP-003 | Direction says whether the user sent or received the money. | BR-EXP-02, BR-EXP-03 | AC-EXP-006, AC-EXP-007, AC-EXP-008, AC-EXP-012 |
 | EXP-004 | The CSV includes only completed payments and accepted requests. | FR-EXP-004 | The file counts the same transactions as the totals. | BR-EXP-01 | AC-EXP-009, AC-EXP-010, AC-EXP-011 |
 
 *All requirement IDs share the prefix `EXP`. Non-functional requirements are the bullets in section 8.*
@@ -105,10 +109,10 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 **BR-EXP-01** — What the file contains — Elaborates: EXP-002, EXP-004
 - A transaction is in the file when it was created inside the selected date range.
 - The range includes its whole start day and its whole end day, in the user's browser time zone.
+- An accepted request is placed by the day it was created, not the day it was accepted. This matches SPEC-001 (BR-RSP-03).
 - A transaction is in the file only when it counts: a completed payment, or an accepted request.
 - Pending requests, rejected requests and payments that are not complete are left out.
 - These are the same rules SPEC-001 uses for the totals (BR-RSP-01 and BR-RSP-03). They are repeated here so this spec reads alone.
-- The choice to leave out uncounted transactions is open. See OP-EXP-001.
 
 **BR-EXP-02** — Content of each row — Elaborates: EXP-003
 - A row holds five values in this order: date, other person, direction, amount, description.
@@ -118,7 +122,7 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 - The amount is in US dollars, with two decimal places.
 - Rows run newest first by creation time. The feeds order by last-modified time instead, so the two can differ.
 - A file with no rows still holds the header row.
-- The exact date format, amount format and file name are open. See OP-EXP-002.
+- The date is written as YYYY-MM-DD. The amount is written as a number with two decimals and no currency symbol, for example 12.50. The file is named transactions-<start>-<end>.csv, using the range's first and last days as YYYY-MM-DD.
 
 **BR-EXP-03** — Text safety — Elaborates: EXP-003
 - A description that holds a comma, a quote or a line break stays in one cell.
@@ -146,6 +150,7 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 - NFR-EXP-03 (Reliability) — PRD Ref: NFR-SUM-001 — Amounts in the file are exact, calculated in whole cents and written in US dollars.
 - SPEC-001's Reports page, date range and counting rule.
 - Existing transaction data: payments, requests and their statuses.
+- Loading and error behavior for the download follows the patterns the transaction feeds already use.
 - Cross-Spec Relationship: this spec depends on SPEC-001. The relationship is `sequential-dependency`. The export action cannot exist until the Reports page and its date range exist.
 
 ---
@@ -154,9 +159,6 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 
 | **OP ID** | **Category** | **Question** | **Options** | **Recommendation** | **Resolver** | **Priority** |
 |---|---|---|---|---|---|---|
-| OP-EXP-001 | Business Rule | Should the CSV hold only the transactions that count toward the totals? | A: Yes, only counted transactions. The file matches the totals.<br>B: No, every transaction in the range, with a status column for pending and rejected ones. | A (MEDIUM confidence) | BA / PO | Should resolve before dev |
-| OP-EXP-002 | Data Definition | What are the date format, the amount format, the file name and the row order? | A: Date as YYYY-MM-DD, amount as 12.50 with no currency symbol, name "transactions-<start>-<end>.csv", rows newest created first.<br>B: Match the on-screen formats, with a currency symbol, and order rows as the feeds do (last modified first). | A (MEDIUM confidence) | BA / PO | Should resolve before dev |
-| OP-EXP-003 | UX Behavior | What does the user see while the download runs, and if it fails? | A: A busy indicator on the action, then an error message with a retry.<br>B: Follow the patterns the feeds already use. | B (MEDIUM confidence) | BA / PO | Should resolve before dev |
 | OP-EXP-004 | Scope Clarification | Should the export have a size limit? | A: No limit. A long range makes a large file.<br>B: Set a limit and say so on the page. | A (LOW confidence) | BA / PO | Can resolve during dev |
 
 ---
@@ -176,3 +178,4 @@ Let a signed-in user take their transactions out of the app as a CSV file for bu
 | AC-EXP-009 | EXP-004 | Negative | The range holds a pending request and a rejected request | They download the file | Neither request is in the file |
 | AC-EXP-010 | EXP-004 | Positive | The range holds a completed payment and an accepted request | They download the file | Both transactions are in the file |
 | AC-EXP-011 | EXP-004 | Boundary | No counted transaction exists in the range | They download the file | The file holds only the header row |
+| AC-EXP-012 | EXP-003 | Boundary | A completed payment created at 19:00 UTC on 4 March, and the user's browser time zone is Pacific/Auckland, 13 hours ahead of UTC | They download the file | The row's date is 2026-03-05 |

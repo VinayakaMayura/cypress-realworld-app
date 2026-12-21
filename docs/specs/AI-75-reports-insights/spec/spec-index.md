@@ -14,16 +14,16 @@ finalized_at: 2026-12-21T11:57:23Z
 spec_generated_summary: "Spec package generated: 2 specs from PRD, 12 product decisions and 4 technical points pending review."
 review:
   ba:
-    status: pending
-    reviewed_by: null
-    reviewed_at: null
-    tokens_used: null
+    status: reviewed
+    reviewed_by: Vinayaka G G
+    reviewed_at: 2026-12-21T12:29:00Z
+    tokens_used: 16731547
     jira_pushed: false
   tech_lead:
-    status: pending
-    reviewed_by: null
-    reviewed_at: null
-    tokens_used: null
+    status: reviewed
+    reviewed_by: Vinayaka G G
+    reviewed_at: 2026-12-21T13:32:32Z
+    tokens_used: 25112064
     pr_raised: false
   architect:
     status: not_applicable
@@ -31,14 +31,14 @@ review:
     reviewed_at: null
     tokens_used: null
   qa:
-    status: pending
-    reviewed_by: null
-    reviewed_at: null
-    tokens_used: null
+    status: reviewed
+    reviewed_by: Vinayaka G G
+    reviewed_at: 2026-12-21T13:23:47Z
+    tokens_used: 10191859
   repo_classification:
-    status: pending
-    reviewed_by: null
-    reviewed_at: null
+    status: reviewed
+    reviewed_by: Vinayaka G G
+    reviewed_at: 2026-12-21T13:06:02Z
 ---
 
 # Specification Index: Reports & Insights
@@ -102,11 +102,11 @@ The package has two specs. SPEC-001 delivers the page, the totals and the top pa
 
 | Artifact | Primary Reviewer | Review Focus | Status |
 |---|---|---|---|
-| 01-reports-summary-top-payees.spec.md, 02-transaction-csv-export.spec.md | BA / Product Owner | Business Rules and Acceptance Criteria | Pending BA Review |
-| tech-spec-prd.md, 01-reports-summary-top-payees.tech-spec.md, 02-transaction-csv-export.tech-spec.md | Tech Lead / Architect | API Contracts, Latency, Security & Repos | Pending Tech Lead Review |
+| 01-reports-summary-top-payees.spec.md, 02-transaction-csv-export.spec.md | BA / Product Owner | Business Rules and Acceptance Criteria | Reviewed by Vinayaka G G (2026-12-21) — Jira push pending. ⚠ AC-EXP-012 was added during Tech Lead review (decision DEC-RI-021) and confirmed by Vinayaka G G for the BA on 2026-12-21. |
+| tech-spec-prd.md, 01-reports-summary-top-payees.tech-spec.md, 02-transaction-csv-export.tech-spec.md | Tech Lead / Architect | API Contracts, Latency, Security & Repos | Reviewed by Vinayaka G G (2026-12-21) — PR pending |
 | §5's Technical Decisions Summary subsection (above) | Senior Architect | ADR-flagged decisions only | Not Applicable — see `review.architect.status` |
-| test-plan-prd.md, 01-reports-summary-top-payees.test-plan.md, 02-transaction-csv-export.test-plan.md | QA | Test Coverage Ambiguity | Pending QA Review |
-| impacted-repositories.md | Tech Lead | Repository Classification Accuracy | Pending Tech Lead Review |
+| test-plan-prd.md, 01-reports-summary-top-payees.test-plan.md, 02-transaction-csv-export.test-plan.md | QA | Test Coverage Ambiguity | Reviewed by Vinayaka G G (2026-12-21). `test-plan-prd.md` §4 still lists the four resolved technical points as open. |
+| impacted-repositories.md | Tech Lead | Repository Classification Accuracy | Reviewed by Vinayaka G G (2026-12-21) |
 
 ## 8. Open Points
 
@@ -114,36 +114,18 @@ Pointer rows only. The full row lives in the owning file.
 
 | ID | Category | Owning Doc | Priority | Status |
 |---|---|---|---|---|
-| OP-RSP-001 | Scope Clarification | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-RSP-002 | Data Definition | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-RSP-003 | Scope Clarification | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
 | OP-RSP-004 | Business Rule | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Can resolve during dev | Open |
-| OP-RSP-005 | UX Behavior | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-RSP-006 | UX Behavior | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
 | OP-RSP-007 | UX Behavior | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Can resolve during dev | Open |
-| OP-RSP-008 | Data Definition | [01-reports-summary-top-payees.spec.md §9](./01-reports-summary-top-payees.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-EXP-001 | Business Rule | [02-transaction-csv-export.spec.md §9](./02-transaction-csv-export.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-EXP-002 | Data Definition | [02-transaction-csv-export.spec.md §9](./02-transaction-csv-export.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
-| OP-EXP-003 | UX Behavior | [02-transaction-csv-export.spec.md §9](./02-transaction-csv-export.spec.md#9-open-product-decisions-ba--po-decisions-only) | Should resolve before dev | Open |
 | OP-EXP-004 | Scope Clarification | [02-transaction-csv-export.spec.md §9](./02-transaction-csv-export.spec.md#9-open-product-decisions-ba--po-decisions-only) | Can resolve during dev | Open |
-| OP-TECH-001 | Data Definition | [01-reports-summary-top-payees.tech-spec.md §7](./01-reports-summary-top-payees.tech-spec.md#7-technical-open-points--implementation-risks) | Should resolve before dev | Open |
-| OP-TECH-002 | Performance | [01-reports-summary-top-payees.tech-spec.md §7](./01-reports-summary-top-payees.tech-spec.md#7-technical-open-points--implementation-risks) | Should resolve before dev | Open |
-| OP-TECH-003 | Technical Boundary | [02-transaction-csv-export.tech-spec.md §7](./02-transaction-csv-export.tech-spec.md#7-technical-open-points--implementation-risks) | Must resolve before dev | Open |
-| OP-TECH-004 | Technical Boundary | [02-transaction-csv-export.tech-spec.md §7](./02-transaction-csv-export.tech-spec.md#7-technical-open-points--implementation-risks) | Must resolve before dev | Open |
-| OP-QA-001 | Test Coverage Ambiguity | [01-reports-summary-top-payees.test-plan.md §4](./01-reports-summary-top-payees.test-plan.md#4-open-qa-points) | Should resolve before dev | Open |
-| OP-QA-002 | Test Coverage Ambiguity | [01-reports-summary-top-payees.test-plan.md §4](./01-reports-summary-top-payees.test-plan.md#4-open-qa-points) | Should resolve before dev | Open |
-| OP-QA-003 | Test Coverage Ambiguity | [02-transaction-csv-export.test-plan.md §4](./02-transaction-csv-export.test-plan.md#4-open-qa-points) | Should resolve before dev | Open |
-| OP-QA-004 | Test Coverage Ambiguity | [02-transaction-csv-export.test-plan.md §4](./02-transaction-csv-export.test-plan.md#4-open-qa-points) | Should resolve before dev | Open |
 
-**Cross-Artifact Drift:** None yet — populated only during review (`tech-spec-review-walkthrough`'s own drift check), never at generation time.
-
+**Cross-Artifact Drift:** None open. Three rows were raised and resolved during Tech Lead review on 2026-12-21 (DEC-RI-021, DEC-RI-024, DEC-RI-033).
 **ADR Candidates:** None yet. No decision in this package is tagged `ADR candidate: Yes`.
 
 ## 9. Suggested Jira Structure
 
 - **Epic (PRD-level):** Reports & Insights — **Epic Jira Key:** AI-75
 - **Spec work items:**
-  - SPEC-001 (Reports Page, Spending Summary and Top Payees) → `01-reports-summary-top-payees.spec.md` — Jira: not yet created
-  - SPEC-002 (Transaction CSV Export) → `02-transaction-csv-export.spec.md` — Jira: not yet created
+  - SPEC-001 (Reports Page, Spending Summary and Top Payees) → `01-reports-summary-top-payees.spec.md` — Jira: AI-76
+  - SPEC-002 (Transaction CSV Export) → `02-transaction-csv-export.spec.md` — Jira: AI-77
 - **Technical Review Handoff** → `tech-spec-prd.md` + both `tech-spec.md` files (Assigned to Tech Lead)
 - **QA Review Handoff** → `test-plan-prd.md` + both `test-plan.md` files (Assigned to QA)

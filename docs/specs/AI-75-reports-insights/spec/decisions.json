@@ -109,5 +109,441 @@
     "attributed_to": "gs:prd-to-spec",
     "timestamp": "2026-12-21T11:57:23Z",
     "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-007",
+    "category": "requirement-review",
+    "question": "RSP-012 caps the top-payees list at five people. Should an acceptance criterion cover a user who paid exactly five people?",
+    "decision": "Yes. AC-RSP-029 (Boundary) was added: a user who paid exactly five people sees all five.",
+    "derivation_ref": "spec-derivation-notes.md#D-01",
+    "alternatives_considered": [
+      "Do not add it",
+      "Add it in a different shape"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:15:34Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-008",
+    "category": "open-point-resolution",
+    "question": "Which day-boundary rule should the Reports page follow: the browser time zone or the feeds' UTC days?",
+    "decision": "Option A. The browser time zone. The page note says days can differ from the feeds' days.",
+    "derivation_ref": "spec-derivation-notes.md#D-02",
+    "alternatives_considered": [
+      "B: the feeds' UTC days"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:18:20Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-009",
+    "category": "open-point-resolution",
+    "question": "Should an accepted request count on the day it was created or the day it was accepted?",
+    "decision": "Option C. Creation day, and the page note says so.",
+    "derivation_ref": "spec-derivation-notes.md#D-03",
+    "alternatives_considered": [
+      "A: creation day",
+      "B: acceptance day"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:18:20Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-010",
+    "category": "open-point-resolution",
+    "question": "Should the page show a net change total (received minus sent)?",
+    "decision": "Option A. Yes, keep it.",
+    "derivation_ref": "spec-derivation-notes.md#D-04",
+    "alternatives_considered": [
+      "B: show only sent and received"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:18:20Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-011",
+    "category": "open-point-resolution",
+    "question": "Can the top-payees list include people who are not the user's contacts?",
+    "decision": "Option A. Yes, anyone the user paid.",
+    "derivation_ref": "spec-derivation-notes.md#D-05",
+    "alternatives_considered": [
+      "B: contacts only"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:22:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-012",
+    "category": "open-point-resolution",
+    "question": "What should the Reports page show while the figures load, and if loading fails?",
+    "decision": "Option B. Follow the loading and error patterns the feeds already use.",
+    "derivation_ref": "spec-derivation-notes.md#D-06",
+    "alternatives_considered": [
+      "A: a loading indicator, then an error message with a retry"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:22:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-013",
+    "category": "open-point-resolution",
+    "question": "What accessibility standard applies to the new page and the top-payees list?",
+    "decision": "Option A. Follow the app's existing accessibility level.",
+    "derivation_ref": "spec-derivation-notes.md#D-07",
+    "alternatives_considered": [
+      "B: set an explicit standard"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:22:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-014",
+    "category": "open-point-resolution",
+    "question": "Should the CSV hold only the transactions that count toward the page totals?",
+    "decision": "Option A. Counted transactions only.",
+    "derivation_ref": "spec-derivation-notes.md#D-08",
+    "alternatives_considered": [
+      "B: every transaction in the range, with a status column"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:28:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-015",
+    "category": "open-point-resolution",
+    "question": "What are the CSV's date format, amount format, file name and row order?",
+    "decision": "Option A. YYYY-MM-DD dates, 12.50 amounts, transactions-<start>-<end>.csv, newest created first.",
+    "derivation_ref": "spec-derivation-notes.md#D-09",
+    "alternatives_considered": [
+      "B: on-screen formats with a currency symbol, feed row order"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:28:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-016",
+    "category": "open-point-resolution",
+    "question": "What does the user see while the CSV download runs, and if it fails?",
+    "decision": "Option B. Follow the patterns the feeds already use.",
+    "derivation_ref": "spec-derivation-notes.md#D-10",
+    "alternatives_considered": [
+      "A: a busy indicator on the action, then an error message with a retry"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:28:26Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-017",
+    "category": "technical-requirement-review",
+    "question": "How should the Reports page get a date range control with true local-time days and a visible default month?",
+    "decision": "Option B. A Reports-only range control built on the exported RangeCalendar. The shared filter and the feeds stay untouched.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-06",
+    "alternatives_considered": [
+      "A: add two opt-in props to the shared TransactionDateRangeFilter",
+      "Reuse the filter as written. Rejected: the default month renders as 'Date: undefined' and days are sent as UTC.",
+      "Change localDateToUTCISOString. Rejected: the feeds and their Cypress test depend on it."
+    ],
+    "confidence": "EVIDENCE",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:43:18Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-018",
+    "category": "technical-requirement-review",
+    "question": "Where does the saved name of the downloaded CSV file come from, given the browser cannot read Content-Disposition across origins?",
+    "decision": "Option A. The page builds the name from the picked range and sets it as the download name. The server header stays for non-browser callers. No CORS change.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-07",
+    "alternatives_considered": [
+      "B: expose Content-Disposition in the shared CORS config and read it from the response"
+    ],
+    "confidence": "EVIDENCE",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:46:19Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-019",
+    "category": "open-point-resolution",
+    "question": "How should the CSV file be encoded so Excel and Google Sheets both open it correctly?",
+    "decision": "Option A. A UTF-8 byte-order mark and CRLF line endings.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-08",
+    "alternatives_considered": [
+      "B: no mark, plain LF"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:50:06Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-020",
+    "category": "open-point-resolution",
+    "question": "How does the server learn the browser time zone for the CSV date column?",
+    "decision": "Option A. The browser sends its IANA time zone name and the server formats the date.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-09",
+    "alternatives_considered": [
+      "B: the browser builds the CSV from JSON rows"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:52:31Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-021",
+    "category": "cross-artifact-drift",
+    "question": "Which sibling artifacts needed to change after OP-TECH-004 made the server format the CSV date column in the browser time zone?",
+    "decision": "Added AC-EXP-012 to 02-transaction-csv-export.spec.md (confirmed for the BA) and SPEC-002-BC04 to 02-transaction-csv-export.test-plan.md (confirmed for QA), so a case where the zone changes the printed day is specified and tested.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-09",
+    "alternatives_considered": [
+      "Leave the spec and test plan unchanged. Rejected: no AC or test covered the zone changing the printed day."
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:55:48Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-022",
+    "category": "open-point-resolution",
+    "question": "Does rejecting a request move money in the current app, and should the Reports counting rule respond?",
+    "decision": "Option A. Keep the counting rule. By code reading a rejection runs the same balance transfer as an acceptance. Verify in the running app and raise a defect outside this package.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-10",
+    "alternatives_considered": [
+      "B: change the rule to follow real money movement. Rejected: it reverses AC-RSP-015, AC-RSP-021 and AC-RSP-027 and the rule SPEC-002 shares."
+    ],
+    "confidence": "EVIDENCE",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T12:59:48Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-023",
+    "category": "open-point-resolution",
+    "question": "What is the load-time target for the Reports summary figures?",
+    "decision": "Option A. Measure the Everyone feed's response time on the seed data and set the same target.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-11",
+    "alternatives_considered": [
+      "B: leave it TBD and record the measured value after build"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:01:47Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-024",
+    "category": "cross-artifact-drift",
+    "question": "How should the SPEC-001 tech-spec block for RSP-003 and RSP-004 change after the BA review resolved OP-RSP-008 to the browser time zone?",
+    "decision": "Redrafted the block: a Reports-only range control built on the exported RangeCalendar, default month from startOfMonth and endOfMonth, and toISOString() bounds so each day runs from local midnight to 23:59:59.999. The shared filter and the feeds are unchanged. Confirmed by the Tech Lead.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-06",
+    "alternatives_considered": [
+      "Leave the block as written. Rejected: it called day boundaries open and relied on the shared filter, which cannot show a default range and treats local days as UTC."
+    ],
+    "confidence": "EVIDENCE",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:03:10Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-025",
+    "category": "repo-classification-resolution",
+    "question": "Is impacted-repositories.md correct as classified?",
+    "decision": "Confirmed impacted-repositories.md as reviewed. This is a bulk whole-file confirmation of one DIRECT, EVIDENCE row, not a per-row resolution.",
+    "derivation_ref": "tech-spec-derivation-notes.md#2-repository-classification-rationale",
+    "alternatives_considered": [],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:06:02Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-026",
+    "category": "qa-calibration-resolution",
+    "question": "AC-RSP-029 (exactly five payees) has no Test Case row. Should one be added?",
+    "decision": "Yes. Added SPEC-001-BC05, a P1 unit boundary test, to the RSP-012 block. Priority and level follow BC04.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-03",
+    "alternatives_considered": [
+      "Leave uncovered as deliberately out of scope"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:14:24Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-027",
+    "category": "qa-calibration-resolution",
+    "question": "SPEC-001-TC16 checks the old explanatory note. Should its expected value follow the widened AC-RSP-019?",
+    "decision": "Yes. The expected value now also requires the time-zone and creation-day statements. Priority P3 and level e2e are unchanged.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-04",
+    "alternatives_considered": [
+      "Keep the shorter check"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:14:52Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-028",
+    "category": "qa-calibration-resolution",
+    "question": "Five test-plan Blocked On lines name decisions that are already resolved. Should they point at the resolution records?",
+    "decision": "Yes for the five Blocked On lines. test-plan-prd.md section 4 and the stale bullets in test-plan-derivation-notes.md section 1 were not changed.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-05",
+    "alternatives_considered": [
+      "Also fix test-plan-prd.md section 4",
+      "Also fix the derivation-notes section 1 bullets"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:19:15Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-029",
+    "category": "open-point-resolution",
+    "question": "Is cypress-realworld-app itself the automation repo for SPEC-001-TC04 and SPEC-001-TC26 (the api surface)?",
+    "decision": "Option A. Yes, use this repo's cypress/tests/api.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-06",
+    "alternatives_considered": [
+      "B: a separate QA repo exists"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:19:59Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-030",
+    "category": "open-point-resolution",
+    "question": "Is cypress-realworld-app itself the automation repo for the eight SPEC-001 e2e scenarios?",
+    "decision": "Option A. Yes, use this repo's cypress/tests/ui.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-07",
+    "alternatives_considered": [
+      "B: a separate QA repo exists"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:20:32Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-031",
+    "category": "open-point-resolution",
+    "question": "Is cypress-realworld-app itself the automation repo for SPEC-002-TC02, TC03, TC05 and TC11 (the api surface)?",
+    "decision": "Option A. Yes, use this repo's cypress/tests/api.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-08",
+    "alternatives_considered": [
+      "B: a separate QA repo exists"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:21:58Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-032",
+    "category": "open-point-resolution",
+    "question": "Is cypress-realworld-app itself the automation repo for SPEC-002-TC01 (the e2e surface)?",
+    "decision": "Option A. Yes, use this repo's cypress/tests/ui.",
+    "derivation_ref": "test-plan-derivation-notes.md#D-09",
+    "alternatives_considered": [
+      "B: a separate QA repo exists"
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:22:45Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-033",
+    "category": "cross-artifact-drift",
+    "question": "How should the SPEC-002 tech spec change after BR-EXP-02 fixed the CSV date format, amount format and file name?",
+    "decision": "Redrafted the EXP-003 block and two section 3 bullets: date YYYY-MM-DD in the timeZone zone via formatInTimeZone, amount as a plain two-decimal number with no currency symbol, file-name days in the timeZone zone, and the header text kept as the tech spec's proposal. Confirmed by the Tech Lead.",
+    "derivation_ref": "tech-spec-derivation-notes.md#D-09",
+    "alternatives_considered": [
+      "Leave the wording as written. Rejected: it called the formats open after BR-EXP-02 fixed them.",
+      "Leave open for the BA to fix the header text. Rejected on resume: the header text is kept as the tech spec's proposal."
+    ],
+    "confidence": "STATED",
+    "generalizable": false,
+    "source": "review-walkthrough",
+    "attributed_to": "Vinayaka G G",
+    "timestamp": "2026-12-21T13:27:58Z",
+    "source_ticket": "AI-75-reports-insights"
   }
 ]

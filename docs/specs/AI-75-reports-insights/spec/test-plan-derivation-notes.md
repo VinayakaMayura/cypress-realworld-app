@@ -48,4 +48,44 @@ This deployment has no `repo-manifest.csv`, so the candidate pool is empty for b
 
 ## 6. Resolution Entries (appended by `test-plan-review-walkthrough`)
 
-None yet.
+### D-03: Test for the exactly-five boundary (AC-RSP-029, qa-test-plan-review finding)
+
+**Original options:** Draft a Test Case row now. Leave uncovered. Look first.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** Added SPEC-001-BC05, a P1 unit boundary test for exactly five payees, to the RSP-012 block. Priority and level follow BC04, the sibling boundary.
+
+### D-04: Expected value for the explanatory note (SPEC-001-TC16, stale after AC-RSP-019 changed)
+
+**Original options:** Update the expected value. Keep as-is. Look first.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** Updated the expected value to match AC-RSP-019, which now also requires the time-zone and creation-day statements. Priority P3 and level e2e are unchanged.
+
+### D-05: Stale references to resolved decisions (five Blocked On lines)
+
+**Original options:** Fix the Blocked On lines, test-plan-prd.md section 4 and the section 1 bullets of this file. Skip.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** Replaced the five Blocked On references to resolved points (OP-RSP-008 twice, OP-RSP-001, OP-EXP-002, OP-EXP-001) with pointers to their resolution records. test-plan-prd.md section 4 and the two stale bullets in section 1 of this file were left as they are.
+
+### D-06: QA-automation repo for the api surface, SPEC-001 (OP-QA-001, resolved)
+
+**Original options:** A: yes, use this repo's `cypress/tests/api`. B: no, a separate QA repo exists.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** A. SPEC-001-TC04 and SPEC-001-TC26 route to cypress-realworld-app (`cypress/tests/api`).
+
+### D-07: QA-automation repo for the e2e surface, SPEC-001 (OP-QA-002, resolved)
+
+**Original options:** A: yes, use this repo's `cypress/tests/ui`. B: no, a separate QA repo exists.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** A. SPEC-001-TC01, TC02, TC03, TC16, TC17, TC18, TC21 and TC24 route to cypress-realworld-app (`cypress/tests/ui`).
+
+### D-08: QA-automation repo for the api surface, SPEC-002 (OP-QA-003, resolved)
+
+**Original options:** A: yes, use this repo's `cypress/tests/api`. B: no, a separate QA repo exists.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** A. SPEC-002-TC02, TC03, TC05 and TC11 route to cypress-realworld-app (`cypress/tests/api`), the same answer as OP-QA-001 for SPEC-001.
+
+### D-09: QA-automation repo for the e2e surface, SPEC-002 (OP-QA-004, resolved)
+
+**Original options:** A: yes, use this repo's `cypress/tests/ui`. B: no, a separate QA repo exists.
+**Resolved by:** Vinayaka G G, 2026-12-21
+**Resolution:** A. SPEC-002-TC01 routes to cypress-realworld-app (`cypress/tests/ui`), the same answer as OP-QA-002 for SPEC-001.

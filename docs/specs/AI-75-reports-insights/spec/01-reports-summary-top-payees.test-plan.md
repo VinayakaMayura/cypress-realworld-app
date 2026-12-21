@@ -23,7 +23,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### RSP-002 (Reports page opens)
@@ -34,7 +34,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### RSP-003 (date range)
@@ -46,8 +46,8 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-001-TC05 | Negative | A counted transaction the day after the end date | The range is applied | It is not included | Payment of 1500 at 2026-04-01T00:00:00.000Z. Range ends 2026-03-31T23:59:59.999Z. `totalSent` is 0. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-006) |
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — SPEC-001-TC04, SPEC-001-BC01, SPEC-001-TC05 match the GET /reports/summary row in this spec's tech-spec §3.
-**Blocked On:** OP-RSP-008 (which day-boundary rule applies)
-**Suggested Automation Repo:** SPEC-001-TC04: pending resolution (see OP-QA-001). SPEC-001-BC01 and SPEC-001-TC05: —
+**Blocked On:** Resolved 2026-12-21 — see spec-derivation-notes.md#D-02
+**Suggested Automation Repo:** SPEC-001-TC04: cypress-realworld-app. SPEC-001-BC01 and SPEC-001-TC05: —
 **Automation Status:** SPEC-001-TC04: not yet authored. SPEC-001-BC01 and SPEC-001-TC05: skipped-not-applicable
 
 #### RSP-004 (default month)
@@ -58,7 +58,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-001-BC02 | Boundary | It is 00:30 on 1 April in the browser zone and still 31 March in UTC | The page opens | The range is April | TZ=Pacific/Auckland. Clock at 2026-04-01T00:30 local, which is 2026-03-31T11:30:00Z. Range is 2026-04-01 to 2026-04-30. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-008) |
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — SPEC-001-TC06 and SPEC-001-BC02 match the GET /reports/summary row in this spec's tech-spec §3.
-**Blocked On:** OP-RSP-008
+**Blocked On:** Resolved 2026-12-21 — see spec-derivation-notes.md#D-02
 **Suggested Automation Repo:** —
 **Automation Status:** skipped-not-applicable
 
@@ -92,7 +92,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-001-BC03 | Boundary | Sent equals received | The page loads | Net change shows $0.00 | `totalSent` 4000, `totalReceived` 4000, `netChange` 0. The page shows $0.00. | P1 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-012) |
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — matches the GET /reports/summary row in this spec's tech-spec §3.
-**Blocked On:** OP-RSP-001 (net change is not yet confirmed)
+**Blocked On:** Resolved 2026-12-21 — see spec-derivation-notes.md#D-04
 **Suggested Automation Repo:** —
 **Automation Status:** skipped-not-applicable
 
@@ -126,11 +126,11 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 | Test ID | Type | Given | When | Then | Concrete Data / Expected Value | Priority | Test Level | Repo(s) | Scope Tier | Origin |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SPEC-001-TC16 | Positive | The page loads | The user reads the page | A note explains what counts | The note names completed payments and accepted requests and says totals can differ from the feed. | P3 | e2e | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-019) |
+| SPEC-001-TC16 | Positive | The page loads | The user reads the page | A note explains what counts | The note names completed payments and accepted requests, says totals can differ from the feed, says days follow the browser time zone, and says a request counts on the day it was created. | P3 | e2e | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-019) |
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### RSP-011 (zero state)
@@ -142,7 +142,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### RSP-012 (up to five people)
@@ -151,6 +151,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 |---|---|---|---|---|---|---|---|---|---|---|
 | SPEC-001-TC19 | Positive | The user paid seven people | The page loads | The list shows five | Seven payees paid 100, 200, 300, 400, 500, 600 and 700. The list holds the people paid 700, 600, 500, 400 and 300. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-022) |
 | SPEC-001-BC04 | Boundary | The user paid three people | The page loads | The list shows three | Three payees paid 100, 200 and 300. The list holds all three. | P1 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-023) |
+| SPEC-001-BC05 | Boundary | The user paid exactly five people | The page loads | The list shows all five | Five payees paid 100, 200, 300, 400 and 500. The list holds all five, highest first. | P1 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-RSP-029) |
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — matches the GET /reports/summary row in this spec's tech-spec §3.
 **Blocked On:** —
@@ -176,7 +177,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — matches the GET /reports/summary row in this spec's tech-spec §3.
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### RSP-015 (counting rule for the ranking)
@@ -199,7 +200,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-002)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### NFR-RSP-01 (load time)
@@ -209,7 +210,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-001-TC25 | Positive | The seed database | The response times are measured | A baseline exists to set the target | Seed data, 600 transactions, user Ted, a full-year range. Record the response time of the Everyone feed and of /reports/summary. Target equals the feed time. | P2 | manual-exploratory | cypress-realworld-app | spec-level | derived (NFR-RSP-01) |
 
 **Provisional / Cross-Repo Risk:** None
-**Blocked On:** OP-TECH-002
+**Blocked On:** Resolved 2026-12-21 — see tech-spec-derivation-notes.md#D-11
 **Suggested Automation Repo:** —
 **Automation Status:** skipped-not-applicable
 
@@ -221,7 +222,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** None
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-001)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### NFR-RSP-03 (whole cents)
@@ -250,7 +251,4 @@ None — no cross-spec dependency. SPEC-002 depends on this spec, not the revers
 
 ## 4. Open QA Points
 
-| **OP ID** | **Category** | **Question** | **Options** | **Recommendation** | **Resolver** | **Priority** |
-|---|---|---|---|---|---|---|
-| OP-QA-001 | Test Coverage Ambiguity | No manifest tags a QA-automation repo for the `api` surface. This workspace's own `cypress/tests/api` folder holds Cypress API tests. Is `cypress-realworld-app` itself the automation repo for SPEC-001-TC04 and SPEC-001-TC26? | A: Yes, use this repo's `cypress/tests/api`.<br>B: No. A separate QA repo exists. Name it. | A (HIGH confidence — the folder exists and the Epic names Cypress API tests) | QA | Should resolve before dev |
-| OP-QA-002 | Test Coverage Ambiguity | No manifest tags a QA-automation repo for the `e2e` surface. This workspace's own `cypress/tests/ui` folder holds Cypress UI tests. Is `cypress-realworld-app` itself the automation repo for SPEC-001-TC01, TC02, TC03, TC16, TC17, TC18, TC21 and TC24? | A: Yes, use this repo's `cypress/tests/ui`.<br>B: No. A separate QA repo exists. Name it. | A (HIGH confidence — the folder exists and the Epic names Cypress E2E tests) | QA | Should resolve before dev |
+None open. OP-QA-001 and OP-QA-002 were resolved on 2026-12-21. See `test-plan-derivation-notes.md` D-06 and D-07.

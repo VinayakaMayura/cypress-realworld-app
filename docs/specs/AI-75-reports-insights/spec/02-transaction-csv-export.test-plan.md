@@ -23,7 +23,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — SPEC-002-TC01 and SPEC-002-TC02 match the GET /reports/export row in this spec's tech-spec §3.
 **Blocked On:** —
-**Suggested Automation Repo:** SPEC-002-TC01: pending resolution (see OP-QA-004). SPEC-002-TC02: pending resolution (see OP-QA-003).
+**Suggested Automation Repo:** SPEC-002-TC01 and SPEC-002-TC02: cypress-realworld-app.
 **Automation Status:** not yet authored
 
 #### EXP-002 (range)
@@ -36,7 +36,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — these rows match the GET /reports/export row in this spec's tech-spec §3.
 **Blocked On:** —
-**Suggested Automation Repo:** SPEC-002-TC03: pending resolution (see OP-QA-003). SPEC-002-BC01 and SPEC-002-TC04: —
+**Suggested Automation Repo:** SPEC-002-TC03: cypress-realworld-app. SPEC-002-BC01 and SPEC-002-TC04: —
 **Automation Status:** SPEC-002-TC03: not yet authored. SPEC-002-BC01 and SPEC-002-TC04: skipped-not-applicable
 
 #### EXP-003 (row content)
@@ -46,11 +46,12 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-002-TC05 | Positive | One completed payment | They download the file | A header row and one correct row | Ted paid Ana Smith 1250 on 2026-03-05, described "Lunch". File text: `Date,Other person,Direction,Amount,Description` then `2026-03-05,Ana Smith,Sent,12.50,Lunch`. | P0 | api | cypress-realworld-app | package-level | spec.md §10 (AC-EXP-006) |
 | SPEC-002-TC06 | Positive | The user accepted a request | They download the file | The row shows the payer's direction | Ted accepted an 800 request from Ben. The row shows other person Ben Jones, direction Sent, amount 8.00. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-EXP-007) |
 | SPEC-002-BC02 | Boundary | A description with a comma and quotes | They download the file | It stays in one cell | Description `Pizza, "large"`. The cell is written `"Pizza, ""large"""`. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-EXP-008) |
+| SPEC-002-BC04 | Boundary | A payment created late in the UTC day, and a browser zone ahead of UTC | They download the file | The row's date is the day in the browser zone | Ted paid Ana Smith 1250 at 2026-03-04T19:00:00.000Z. With `timeZone=Pacific/Auckland` the row date is `2026-03-05`. With `timeZone=UTC` the same payment gives `2026-03-04`. | P0 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-EXP-012) |
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — SPEC-002-TC05 matches the GET /reports/export row in this spec's tech-spec §3.
-**Blocked On:** OP-EXP-002 (date and amount format are open), OP-TECH-004
-**Suggested Automation Repo:** SPEC-002-TC05: pending resolution (see OP-QA-003). SPEC-002-TC06 and SPEC-002-BC02: —
-**Automation Status:** SPEC-002-TC05: not yet authored. SPEC-002-TC06 and SPEC-002-BC02: skipped-not-applicable
+**Blocked On:** Resolved 2026-12-21 — see spec-derivation-notes.md#D-09 and tech-spec-derivation-notes.md#D-09
+**Suggested Automation Repo:** SPEC-002-TC05: cypress-realworld-app. SPEC-002-TC06, SPEC-002-BC02 and SPEC-002-BC04: —
+**Automation Status:** SPEC-002-TC05: not yet authored. SPEC-002-TC06, SPEC-002-BC02 and SPEC-002-BC04: skipped-not-applicable
 
 #### EXP-004 (counted transactions only)
 
@@ -61,7 +62,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-002-BC03 | Boundary | No counted transaction in the range | They download the file | Only the header row | A user with no counted transaction. The file text is exactly the header line. | P1 | unit | cypress-realworld-app | spec-level | spec.md §10 (AC-EXP-011) |
 
 **Provisional / Cross-Repo Risk:** None
-**Blocked On:** OP-EXP-001
+**Blocked On:** Resolved 2026-12-21 — see spec-derivation-notes.md#D-08
 **Suggested Automation Repo:** —
 **Automation Status:** skipped-not-applicable
 
@@ -73,7 +74,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 | SPEC-002-TC10 | Positive | The downloaded file | It is opened in Excel and in Google Sheets | Columns and characters read correctly | Open the SPEC-002-TC05 file and a file holding "José Núñez" in both tools. Five columns, names intact. | P1 | manual-exploratory | cypress-realworld-app | spec-level | derived (NFR-EXP-01) |
 
 **Provisional / Cross-Repo Risk:** None
-**Blocked On:** OP-TECH-003
+**Blocked On:** Resolved 2026-12-21 — see tech-spec-derivation-notes.md#D-08
 **Suggested Automation Repo:** —
 **Automation Status:** skipped-not-applicable
 
@@ -85,7 +86,7 @@ Amounts in the Concrete Data column are integer cents unless a dollar sign is sh
 
 **Provisional / Cross-Repo Risk:** DERIVED (provisional — unconfirmed against real code): cypress-realworld-app — matches the GET /reports/export row in this spec's tech-spec §3.
 **Blocked On:** —
-**Suggested Automation Repo:** pending resolution (see OP-QA-003)
+**Suggested Automation Repo:** cypress-realworld-app
 **Automation Status:** not yet authored
 
 #### NFR-EXP-03 (exact money)
@@ -117,7 +118,4 @@ SPEC-002 depends on SPEC-001 (`sequential-dependency`). A test can stand in for 
 
 ## 4. Open QA Points
 
-| **OP ID** | **Category** | **Question** | **Options** | **Recommendation** | **Resolver** | **Priority** |
-|---|---|---|---|---|---|---|
-| OP-QA-003 | Test Coverage Ambiguity | No manifest tags a QA-automation repo for the `api` surface. This workspace's own `cypress/tests/api` folder holds Cypress API tests. Is `cypress-realworld-app` itself the automation repo for SPEC-002-TC02, TC03, TC05 and TC11? | A: Yes, use this repo's `cypress/tests/api`.<br>B: No. A separate QA repo exists. Name it. | A (HIGH confidence — the folder exists and the Epic names Cypress API tests) | QA | Should resolve before dev |
-| OP-QA-004 | Test Coverage Ambiguity | No manifest tags a QA-automation repo for the `e2e` surface. This workspace's own `cypress/tests/ui` folder holds Cypress UI tests. Is `cypress-realworld-app` itself the automation repo for SPEC-002-TC01? | A: Yes, use this repo's `cypress/tests/ui`.<br>B: No. A separate QA repo exists. Name it. | A (HIGH confidence — the folder exists and the Epic names Cypress E2E tests) | QA | Should resolve before dev |
+None open. OP-QA-003 and OP-QA-004 were resolved on 2026-12-21. See `test-plan-derivation-notes.md` D-08 and D-09.

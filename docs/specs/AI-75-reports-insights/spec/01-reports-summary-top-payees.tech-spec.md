@@ -30,10 +30,11 @@ sourceSpecSha: null
   - The route renders a new `src/containers/ReportsContainer.tsx`. The private-route guard already blocks signed-out visitors.
 
 #### RSP-003, RSP-004 (date range and default month)
-- **cypress-realworld-app** — [screen/field change] — Pattern: not available in this deployment — `ReportsContainer` owns the selected range and reuses `src/components/TransactionDateRangeFilter.tsx`. That component takes `filterDateRange`, `dateRangeFilters` and `resetDateRange`.
-  - The default range runs from the first to the last day of the current month. The browser computes it.
-  - The container sends `dateRangeStart` and `dateRangeEnd` as ISO timestamps on each request.
-  - **Day boundaries are open.** The filter converts picked days with `localDateToUTCISOString`, which treats local clock fields as UTC. OP-RSP-008 decides whether Reports keeps that convention or uses true local-time boundaries.
+- **cypress-realworld-app** — [screen/field change] — Pattern: not available in this deployment — `ReportsContainer` owns the selected range as two `Date` values. A new small range control, built on the `RangeCalendar` that `src/components/TransactionDateRangeFilter.tsx` already exports, shows the range and lets the user change it. See D-06.
+  - The shared `TransactionDateRangeFilter` is not reused. Its chip label reads internal state that starts empty, so a default range would show "Date: undefined". It also converts each picked day with `localDateToUTCISOString`, which treats local clock fields as UTC. The feeds and their Cypress tests depend on that, so it stays unchanged.
+  - The default range runs from the start of the first day to the end of the last day of the current month in the browser time zone. The container computes it with `startOfMonth` and `endOfMonth` from `date-fns` and passes it to `RangeCalendar` as `defaultValue`.
+  - `RangeCalendar` returns the start of the first picked day and the end of the last. The container sends `dateRangeStart` and `dateRangeEnd` as `toISOString()` values of those two `Date`s. Each day therefore runs from local midnight to 23:59:59.999, as BR-RSP-03 requires.
+  - Whether the control offers a clear action, and what it does, is open. See OP-RSP-007.
 
 #### RSP-008, RSP-009 (counting rule and direction)
 - **cypress-realworld-app** — [data change (derived)] — Pattern: not available in this deployment — One selector decides what counts. SPEC-002 reuses it.
@@ -124,24 +125,6 @@ See `tech-spec-prd.md` §4 and §5.
 
 ## 7. Technical Open Points & Implementation Risks
 
-### OP-TECH-001: Does rejecting a request move money in the current app?
+~~OP-TECH-001: Does rejecting a request move money in the current app?~~ — Resolved 2026-12-21 by Vinayaka G G. Full record: tech-spec-derivation-notes.md#D-10.
 
-- **Category:** Data Definition
-- **Technical Question:** `updateTransactionById` runs the balance transfer for any stored request, not only an accepted one. Does a rejection move money today?
-- **Context:** `context/00-overview/domain-model.md` §10 flags this from a code reading. The seed data stores rejected requests as complete. The counting rule is clear either way, but the answer decides whether "money that moved" matches users' balances.
-- **Options & Trade-offs:** A: Check in the running app. If a rejection moves money, raise a defect and keep the rule. B: If totals must match balances, change the rule to follow real movement.
-- **Recommendation:** A. Verify first, before any change.
-- **Resolver:** Tech Lead
-- **Priority:** Should resolve before dev
-- **ADR candidate:** No — a behavior check, not a design choice.
-
-### OP-TECH-002: What is the load-time target for the Reports figures?
-
-- **Category:** Performance
-- **Technical Question:** What response time should the summary endpoint meet?
-- **Context:** The PRD sets no target. The endpoint scans a user's transactions in memory, as the feeds do.
-- **Options & Trade-offs:** A: Measure the Everyone feed's response time on the seed data and set the same target. B: Leave it TBD and record the measured value after build.
-- **Recommendation:** A
-- **Resolver:** Tech Lead
-- **Priority:** Should resolve before dev
-- **ADR candidate:** No — a measurement, not a design choice.
+~~OP-TECH-002: What is the load-time target for the Reports figures?~~ — Resolved 2026-12-21 by Vinayaka G G. Full record: tech-spec-derivation-notes.md#D-11.
