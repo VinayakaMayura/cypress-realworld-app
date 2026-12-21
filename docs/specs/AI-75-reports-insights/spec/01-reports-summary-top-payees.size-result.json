@@ -1,0 +1,55 @@
+{
+  "grouping_ids": [
+    "RPT",
+    "SUM",
+    "TOP"
+  ],
+  "subset_raw_score": 24.5,
+  "size_bucket": "M",
+  "boundary_margin": 0.45,
+  "avg_requirement_confidence": 0.8105,
+  "confidence_score": 0.7074,
+  "confidence_label": "Medium",
+  "req_ids_included": [
+    "FR-RPT-001",
+    "FR-RPT-002",
+    "FR-RPT-003",
+    "FR-RPT-004",
+    "FR-SUM-001",
+    "FR-SUM-002",
+    "FR-SUM-003",
+    "FR-SUM-004",
+    "FR-SUM-005",
+    "FR-SUM-006",
+    "FR-SUM-007",
+    "FR-TOP-001",
+    "FR-TOP-002",
+    "FR-TOP-003",
+    "FR-TOP-004",
+    "FR-TOP-005",
+    "NFR-RPT-001",
+    "NFR-RPT-002",
+    "NFR-SUM-001"
+  ],
+  "requirement_rows_sharing_a_trigger": [
+    {
+      "same_trigger_group": "TG-SUM-TOTALS",
+      "requirement_ids": [
+        "FR-SUM-001",
+        "FR-SUM-002",
+        "FR-SUM-003"
+      ],
+      "requirement_count": 3
+    },
+    {
+      "same_trigger_group": "TG-TOP-LIST",
+      "requirement_ids": [
+        "FR-TOP-001",
+        "FR-TOP-002",
+        "FR-TOP-003"
+      ],
+      "requirement_count": 3
+    }
+  ],
+  "scoring_note": "subset_raw_score sums only the weighted_subtotal of the named groupings from the PRD-level sizing-result.json -- it deliberately EXCLUDES dependency_points and persona_breadth_points, which are whole-PRD facts with no per-grouping attribution in the sizing-elements schema. This makes subset_raw_score a grouping-relative subscore, not a literal independent re-run of the same formula against just this subset -- never compare it directly to a whole-PRD raw_size_score, including this same PRD's own. confidence_score here also excludes open_markers_density (not attributable per grouping) -- see confidence_weights_spec_subset in config/prd_size_weights.yaml."
+}

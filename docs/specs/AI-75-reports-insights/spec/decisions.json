@@ -1,0 +1,113 @@
+[
+  {
+    "id": "DEC-RI-001",
+    "category": "decomposition",
+    "question": "Should the Reports & Insights PRD (24 requirements, four capability groupings) become one spec, two, or the three candidates in potential-specs.md?",
+    "decision": "Two specs: SPEC-001 (Reports Page, Spending Summary and Top Payees, 19 requirements) and SPEC-002 (Transaction CSV Export, 5 requirements, sequenced after SPEC-001). Resolved by the aifsd-buildability Step 0 veto. The BA stated a one-spec nudge, was shown the conflict after Round 2, accepted the debate's boundary and gave no rebuttal, so no re-run happened.",
+    "derivation_ref": "spec-derivation-notes.md#1-decomposition-rationale-phase-3",
+    "alternatives_considered": [
+      "N=1, all 24 requirements (review-burden-minimizer and evidence-conservative)",
+      "N=3, Page+Summary / Top Payees / Export (potential-specs.md)"
+    ],
+    "confidence": "DERIVED",
+    "generalizable": true,
+    "generalizable_reason": "Applies on any PRD where one capability needs a response or transport type that no code in the repository yet produces, since that is an independently-new backend capability.",
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights",
+    "debate": {
+      "ba_nudge": "One spec, no reason given (decomposition-nudge.md).",
+      "round_1_blind_positions": {
+        "aifsd-buildability": "N=2: {RPT, SUM, TOP} and {EXP}",
+        "review-burden-minimizer": "N=1",
+        "evidence-conservative": "N=1"
+      },
+      "round_2_verdicts": {
+        "aifsd-buildability": "Held N=2. Raised an artifact-grounded violation against N=1. Withdrew support for isolating Top Payees. Opposed the nudge on the buildability criterion.",
+        "review-burden-minimizer": "Conceded the code facts. Kept N=1 on review burden, which does not rebut the claim. Named the same two-spec cut as its only acceptable fallback. Matched the nudge on PRD text, not on the nudge itself.",
+        "evidence-conservative": "Confirmed the facts against the code. Said it could refute only the weighting. Kept N=1 on the absence of stated independent delivery. Would not call N=2 ungrounded."
+      },
+      "escalation": "Conflict with the nudge surfaced to the BA on 2026-12-21. The BA accepted the debate's outcome with no rebuttal."
+    }
+  },
+  {
+    "id": "DEC-RI-002",
+    "category": "technical-approach",
+    "question": "Where should the new report endpoints live: a new router or the existing transaction router?",
+    "decision": "A new router, backend/report-routes.ts, mounted at /reports. It holds GET /reports/summary (SPEC-001) and GET /reports/export (SPEC-002). Totals and top payees return from one endpoint.",
+    "derivation_ref": "tech-spec-derivation-notes.md#1-per-decision-rationale-tech-spec-prdmd--per-spec-tech-specmd",
+    "alternatives_considered": [
+      "Add /transactions/summary to transaction-routes.ts",
+      "Separate endpoints for totals and top payees"
+    ],
+    "confidence": "DERIVED",
+    "generalizable": false,
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-003",
+    "category": "technical-approach",
+    "question": "How do SPEC-001's totals and top list and SPEC-002's export share the rule for which transactions count?",
+    "decision": "One counted-transactions selector in backend/database.ts, with pure payer, payee and counted helpers in src/utils/transactionUtils.ts. SPEC-001 builds them. SPEC-002 reuses them and adds no counting logic.",
+    "derivation_ref": "tech-spec-derivation-notes.md#1-per-decision-rationale-tech-spec-prdmd--per-spec-tech-specmd",
+    "alternatives_considered": [
+      "Duplicate the counting logic inside the export endpoint"
+    ],
+    "confidence": "DERIVED",
+    "generalizable": false,
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-004",
+    "category": "technical-approach",
+    "question": "Should counting and aggregation run on the server or in the browser?",
+    "decision": "On the server. The React app only fetches and shows. This keeps the counting rule in one place that unit tests can check without a browser.",
+    "derivation_ref": "tech-spec-derivation-notes.md#1-per-decision-rationale-tech-spec-prdmd--per-spec-tech-specmd",
+    "alternatives_considered": [
+      "Count in the browser from the paginated feed endpoints"
+    ],
+    "confidence": "DERIVED",
+    "generalizable": false,
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-005",
+    "category": "technical-approach",
+    "question": "Should the CSV be built on the server or in the browser, and how is it downloaded?",
+    "decision": "Built on the server as a pure serializer and sent as an attachment. The browser fetches it through httpClient as a blob, so the Bearer header is kept in the Auth0, Okta, Cognito and Google modes. How the server learns the browser time zone is still open as OP-TECH-004.",
+    "derivation_ref": "tech-spec-derivation-notes.md#1-per-decision-rationale-tech-spec-prdmd--per-spec-tech-specmd",
+    "alternatives_considered": [
+      "Build the CSV in the browser from JSON rows"
+    ],
+    "confidence": "SUGGESTED",
+    "generalizable": false,
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights"
+  },
+  {
+    "id": "DEC-RI-006",
+    "category": "technical-approach",
+    "question": "Does the real repository classification contradict the Phase 3 buildability estimate?",
+    "decision": "No mismatch. The real classification found one repository and no cross-repo contract edge, so Phase 3's estimate held. The decomposition was not re-run.",
+    "derivation_ref": "tech-spec-derivation-notes.md#2-repository-classification-rationale",
+    "alternatives_considered": [],
+    "confidence": "EVIDENCE",
+    "generalizable": false,
+    "source": "generation",
+    "attributed_to": "gs:prd-to-spec",
+    "timestamp": "2026-12-21T11:57:23Z",
+    "source_ticket": "AI-75-reports-insights"
+  }
+]

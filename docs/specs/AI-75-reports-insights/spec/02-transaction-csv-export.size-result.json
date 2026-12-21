@@ -1,0 +1,30 @@
+{
+  "grouping_ids": [
+    "EXP"
+  ],
+  "subset_raw_score": 5.0,
+  "size_bucket": "XS",
+  "boundary_margin": 1.0,
+  "avg_requirement_confidence": 0.82,
+  "confidence_score": 0.8715,
+  "confidence_label": "High",
+  "req_ids_included": [
+    "FR-EXP-001",
+    "FR-EXP-002",
+    "FR-EXP-003",
+    "FR-EXP-004",
+    "NFR-EXP-001"
+  ],
+  "requirement_rows_sharing_a_trigger": [
+    {
+      "same_trigger_group": "TG-EXP-DOWNLOAD",
+      "requirement_ids": [
+        "FR-EXP-002",
+        "FR-EXP-003",
+        "FR-EXP-004"
+      ],
+      "requirement_count": 3
+    }
+  ],
+  "scoring_note": "subset_raw_score sums only the weighted_subtotal of the named groupings from the PRD-level sizing-result.json -- it deliberately EXCLUDES dependency_points and persona_breadth_points, which are whole-PRD facts with no per-grouping attribution in the sizing-elements schema. This makes subset_raw_score a grouping-relative subscore, not a literal independent re-run of the same formula against just this subset -- never compare it directly to a whole-PRD raw_size_score, including this same PRD's own. confidence_score here also excludes open_markers_density (not attributable per grouping) -- see confidence_weights_spec_subset in config/prd_size_weights.yaml."
+}
